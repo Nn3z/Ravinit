@@ -1,0 +1,51 @@
+# Binarios
+bin/
+dist/
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+ravinit
+
+# Archivos de test
+*.test
+*.out
+coverage.out
+coverage.html
+
+# Directorios de prueba
+test-project*/
+test-*/
+
+# Archivos de Go
+*.mod.sum
+go.work
+go.work.sum
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Archivos temporales
+*.tmp
+*.temp
+*.log
+
+# GoReleaser
+.goreleaser.yml.bak
+
+# Archivos de Air (si se usa)
+tmp/
+
+# Archivos de usuario
+.env
+.env.local
+
+# Archivos generados
+*.generated.go
+

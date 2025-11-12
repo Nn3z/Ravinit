@@ -1,0 +1,79 @@
+project_name: ravinit
+
+builds:
+  - id: ravinit
+    binary: ravinit
+    goos:
+      - linux
+      - darwin
+      - windows
+    goarch:
+      - amd64
+      - arm64
+    goarm:
+      - "7"
+    flags:
+      - -trimpath
+    ldflags:
+      - -s -w -X main.version={{.Version}} -X main.commit={{.Commit}} -X main.date={{.Date}}
+
+archives:
+  - id: default
+    builds:
+      - ravinit
+    format: tar.gz
+    format_overrides:
+      - goos: windows
+        format: zip
+    files:
+      - README.md
+      - LICENSE
+    name_template: "{{ .ProjectName }}_{{ .Version }}_{{ .Os }}_{{ .Arch }}"
+
+checksum:
+  name_template: 'checksums.txt'
+
+snapshots:
+  name_template: "{{ .Tag }}-next"
+
+changelog:
+  sort: asc
+  filters:
+    exclude:
+      - '^docs:'
+      - '^test:'
+      - '^chore:'
+
+nfpms:
+  - id: ravinit
+    builds:
+      - ravinit
+    homepage: https://github.com/tu-usuario/ravinit
+    description: Go backend project generator CLI tool
+    license: MIT
+    maintainer: Tu Nombre <tu@email.com>
+    vendor: ravinit
+    formats:
+      - deb
+      - rpm
+
+dockers:
+  - goos: linux
+    goarch: amd64
+    image_templates:
+      - "ghcr.io/tu-usuario/ravinit:{{ .Tag }}"
+      - "ghcr.io/tu-usuario/ravinit:latest"
+    dockerfile: Dockerfile
+    skip_push: auto
+
+github:
+  owner: tu-usuario
+  name: ravinit
+
+release:
+  mode: archive
+  header: |
+    ## Changelog
+    
+    Ver [CHANGELOG.md](CHANGELOG.md) para más detalles.
+
