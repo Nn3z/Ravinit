@@ -1,3 +1,5 @@
+version: 2
+
 project_name: ravinit
 
 builds:
@@ -15,7 +17,8 @@ builds:
     flags:
       - -trimpath
     ldflags:
-      - -s -w -X main.version={{.Version}} -X main.commit={{.Commit}} -X main.date={{.Date}}
+      - -s -w
+      # - -X main.version={{.Version}} -X main.commit={{.Commit}} -X main.date={{.Date}}
 
 archives:
   - id: default
@@ -27,7 +30,6 @@ archives:
         format: zip
     files:
       - README.md
-      - LICENSE
     name_template: "{{ .ProjectName }}_{{ .Version }}_{{ .Os }}_{{ .Arch }}"
 
 checksum:
@@ -48,26 +50,26 @@ nfpms:
   - id: ravinit
     builds:
       - ravinit
-    homepage: https://github.com/tu-usuario/ravinit
+    homepage: https://github.com/Nn3z/ravinit
     description: Go backend project generator CLI tool
     license: MIT
-    maintainer: Tu Nombre <tu@email.com>
+    maintainer: Nn3z ddaevir19@icloud.com
     vendor: ravinit
     formats:
       - deb
       - rpm
 
-dockers:
-  - goos: linux
-    goarch: amd64
-    image_templates:
-      - "ghcr.io/tu-usuario/ravinit:{{ .Tag }}"
-      - "ghcr.io/tu-usuario/ravinit:latest"
-    dockerfile: Dockerfile
-    skip_push: auto
+# dockers:
+#   - goos: linux
+#     goarch: amd64
+#     image_templates:
+#       - "ghcr.io/Nn3z/ravinit:{{ .Tag }}"
+#       - "ghcr.io/Nn3z/ravinit:latest"
+#     dockerfile: Dockerfile
+#     skip_push: auto
 
 github:
-  owner: tu-usuario
+  owner: Nn3z
   name: ravinit
 
 release:
